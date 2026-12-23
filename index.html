@@ -105,7 +105,7 @@ function fresh(mode){
 }
 function dress(K){                    // put one tree's twists in place
   S.on=K.on;S.look=K.n;S.things=S.things.filter(o=>o.k==='gift'||o.k==='pickle');S.birds=[];S.rival=null;S.clumps=[];S.paw=has('cat')?{row:5,t:-3}:null;S.fall=2;
-  if(has('rival')){const c=[];for(let i=0;i<9;i++)c.push([floor(S.cells[0][0])+N/2-i,8]);S.rival={cells:c,dir:[1,0],t:0,grew:false}}
+  if(has('rival')){const c=[],y=[8,11,5,3,2,12].find(y=>!S.cells.some(q=>q[1]===y))??8;for(let i=0;i<9;i++)c.push([floor(S.cells[0][0])+N/2-i,y]);S.rival={cells:c,dir:[1,0],t:0,grew:false}}
   if(has('webs'))for(let i=0;i<8;i++)S.things.push({k:'web',p:free(),born:0});
   if(has('wreaths'))for(let i=0;i<2;i++)S.things.push({k:'wreath',p:free(),born:0});
   if(has('robins'))for(let i=0;i<3;i++){const p=free();S.birds.push({p,from:p,t:1,wait:4+rnd(5)})}
@@ -130,7 +130,7 @@ function step(){
   const off=v=>v[1]&&(h[1]+v[1]<0||h[1]+v[1]>=R);
   if(off(d)){d=S.dir[0]&&S.dir;if(!d)d=S.q[0]?.[0]?S.q.shift():ahead(h,1)>=ahead(h,-1)?[1,0]:[-1,0]}
   const n=[h[0]+d[0],h[1]+d[1]];
-  if(thing(n,'wreath')){const w=S.things.find(o=>o.k==='wreath'&&!same(o.p,n));if(w){const u=w.p[0]+N*round((h[0]-w.p[0])/N);n[0]=u;n[1]=w.p[1];if(!blocked(n,1)){S.warp=time;[784,988,1175].forEach((q,k)=>tone(q,.09,.3,'sine',k*.05))}}}
+  if(thing(n,'wreath')){const w=S.things.find(o=>o.k==='wreath'&&!same(o.p,n));if(w){const u=w.p[0]+N*round((h[0]-w.p[0])/N);if(!blocked([u,w.p[1]],1)){n[0]=u;n[1]=w.p[1];S.warp=time;[784,988,1175].forEach((q,k)=>tone(q,.09,.3,'sine',k*.05))}}}
   if(blocked(n,S.grow?0:1)){           // a short grace so a late swipe still saves you
     S.dir=d;if(S.stuck<2){S.stuck++;S.t=.6;S.hold=true;return}
     return tangle(onBody(n,1)?0:onRival(n)?1:2);
@@ -169,7 +169,7 @@ function step(){
 }
 const wear=i=>{skin=i;save('skin',i)};
 function swap(f){                     // a cracker: the tail becomes the head
-  S.cells.reverse();S.lights.reverse();const a=S.cells[0],b=S.cells[1];S.dir=[a[0]-b[0],a[1]-b[1]];S.q=[];S.stuck=0;S.grew=true;
+  S.cells.reverse();S.lights.reverse();const a=S.cells[0],b=S.cells[1];{const x=a[0]-b[0],y=a[1]-b[1];S.dir=abs(x)>=abs(y)?[Math.sign(x),0]:[0,Math.sign(y)]}S.q=[];S.stuck=0;S.grew=true;
   cam+=TAU*Math.round((colA(a[0])-cam)/TAU);tone(150,.3,.25,'square',0,50);tone(900,.1,.12,'sawtooth',0,90);
   for(let k=0;k<22;k++)S.fx.push({a:colA(f.p[0]),y:rowY(f.p[1]),vx:rnd(4)-2,vy:rnd(2.6)-.5,l:1.4,c:COL[k%6]})}
 function rivalStep(){
@@ -445,7 +445,8 @@ function loop(t){const dt=min(.05,(t-last)/1000);last=t;if(!manual)try{update(dt
 function start(){
   if(!ac)try{ac=new(window.AudioContext||webkitAudioContext)()}catch{}ac?.resume?.();
   if(S.paused)return pause(false);
-  if(S.mode==='win'){if(run)run='';else tree++}nav(false);
+  if(S.mode==='win'&&run){run='';fresh('title');repaint();end('Pick a tree, any tree.','Climb the tree');return menu()}
+  if(S.mode==='win')tree++;nav(false);
   fresh('play');repaint();$('ttl').hidden=true;$('go').hidden=true;$('pau').hidden=false;
   say(run==='night'?'Every ten lights, the tree changes. How long can you last?':run==='day'||tree>1?S.look[1]:matchMedia('(pointer:coarse)').matches?'Swipe to steer. Collect '+S.goal+' lights.':'Steer with the arrow keys. Collect '+S.goal+' lights.');
   document.activeElement?.blur?.();
