@@ -4,12 +4,16 @@ Garland is a snake. All Garland wants for Christmas is to be a garland.
 
 Wind around a turning Christmas tree, collect the lights, climb to the star, and the whole tree lights up to a carol.
 
+**[Play it here](https://heresallamatheresallama.github.io/garland-snake/)**, on a phone or a computer.
+
 ![Garland on a finished tree](screenshot.png)
 
 ## How to play
 
-- **Touch:** swipe anywhere to turn.
-- **Keyboard:** arrow keys or WASD to turn. P, Escape or Space pauses.
+- **Touch:** swipe anywhere to turn. Tap to dash.
+- **Keyboard:** arrow keys or WASD to turn. Space dashes. P or Escape pauses.
+- A dash smashes baubles, snow and cobwebs, and shoos robins. Lights recharge it.
+- Circle the whole tree without turning back for a full wrap, and chase golden lights before they fly off.
 - The tree is round, so you can slither behind it and come out the other side.
 - Run into yourself and you're tangled. It happens to every string of lights. Your red bow forgives the first one.
 - Eat lights quickly to build a combo. Three of one colour in a row makes a sparkle, and for a moment you can slither through anything.
@@ -31,16 +35,21 @@ Wind around a turning Christmas tree, collect the lights, climb to the star, and
 10. **Snowfall tree:** look up.
 11. **Wreath tree:** in one wreath, out of the other.
 12. **Upside-down tree:** the star is at the bottom.
+13. **The Yule Cat's return:** a boss. Dash into its paw while it rests.
 
 After that, two twists share each tree. There's also a tree of the day, and **All night**, which never ends. Every ten lights the tree changes and you pick one of three treats, from magnet mittens to cosy slippers.
 
 Finished trees join the forest on the hill. Progress is saved in your browser.
 
+## Points and friends
+
+Every run adds to your total, and your total sets your rank, from Twig to Garland legend. Missions pay extra, and ranks unlock hats.
+
+There are leaderboards for All night and the tree of the day. Send a friend a challenge link and your score appears on their board as the one to beat. Everyone gets the same starting layout on the tree of the day. Scores live in your browser and travel only by those links, so there's no server and no sign-up.
+
 ## Run it
 
-Open `index.html`. There's nothing to build.
-
-To put it online, go to Settings > Pages and deploy from the root of the main branch.
+Open `index.html`. There's nothing to build. GitHub Pages serves the main branch as it is.
 
 ## How it works
 
